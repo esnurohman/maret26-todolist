@@ -33,11 +33,11 @@ class Edit extends Component
     {
         // 🔐 keamanan: pastikan milik user login
         $user = Auth::user();
-        // if ($todo->user_id !== Auth::user()->id) {
-        //     abort(403);
-        // }
+        if ($todo->user_id !== Auth::user()->id) {
+            abort(403);
+        }
         // dd($todo->user_id, $user->id);
-        $this->authorize('update', $this->todo);
+        // $this->authorize('update', $this->todo);
 
         $this->todo = $todo;
 
@@ -54,13 +54,13 @@ class Edit extends Component
         $data = $this->validate();
 
         // 🔐 extra protection (opsional tapi bagus)
-        // if ($this->todo->user_id !== Auth::user()->id) {
-        //     abort(403);
-        // }
-        $this->authorize('update', $this->todo);
+        if ($this->todo->user_id !== Auth::user()->id) {
+            abort(403);
+        }
+        // $this->authorize('update', $this->todo);
 
         $this->todo->update($data);
-
+        session()->flash('success', 'Successfully updated todo!');
         $this->redirectRoute('todos.index');
     }
     public function render()

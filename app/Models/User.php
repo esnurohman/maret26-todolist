@@ -44,7 +44,7 @@ class User extends Authenticatable
             ->implode('');
     }
 
-    public function hasTodos()
+    public function todos()
     {
         return $this->hasMany(Todos::class);
     }

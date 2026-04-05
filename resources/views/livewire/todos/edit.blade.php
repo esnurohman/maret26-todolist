@@ -27,7 +27,7 @@
             />
 
             <flux:input
-                type="datetime-local"
+                type="date"
                 label="Due Date"
                 wire:model.defer="due_date"
             />
